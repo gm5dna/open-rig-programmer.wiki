@@ -22,7 +22,7 @@ If there is nothing to send, the dialogue says so, but distinguishes two situati
 
 > Nothing here can be sent — the working copy already matches the radio.
 
-When every pending change is blocked (in practice, a channel deletion, since there is no CAT erase command):
+When every pending change is blocked (most often a channel deletion — this programme never sends an erase command to any radio, whether or not that radio's own manual defines one — but other blocks are possible too, see each radio's own page):
 
 > None of the pending changes can be sent to this radio — see the reasons below. Your edits are still saved in the working copy; the radio itself is unchanged.
 

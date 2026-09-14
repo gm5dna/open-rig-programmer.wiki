@@ -8,13 +8,13 @@ Loading a codeplug is covered on [Reading and writing](Reading-and-Writing); thi
 
 ## Banks and locked banks
 
-Channels are grouped into banks, shown as tabs above the grid (`role="tablist"`, with arrow-key navigation between tabs). A bank marked read-only over CAT shows a small padlock glyph on its tab and on every row's Slot cell; hovering the padlock shows the tooltip "read-only over CAT — the radio rejects writes to this bank". No editing, deleting, dragging, or keyboard copy/move is available in a locked bank — the grid simply takes no part in any of those actions there.
+Channels are grouped into banks, shown as tabs above the grid (`role="tablist"`, with arrow-key navigation between tabs). A bank marked read-only over CAT shows a small padlock glyph on its tab and on every row's Slot cell; hovering the padlock shows the tooltip "read-only over CAT — the radio rejects writes to this bank". The tooltip wording is the same either way, but the lock itself has two different causes: on most radios it reflects a confirmed limit in the maker's own manual, while on some — the FT-450D's PMS bank, for example — it is this project's own caution rather than a documented radio limit, pending an owner's hardware probe. No editing, deleting, dragging, or keyboard copy/move is available in a locked bank — the grid simply takes no part in any of those actions there.
 
 Any bank tab carrying open issues shows a count badge next to its label; the badge turns red if any of those issues is an error (in advisory/offline mode, badges always render as warnings rather than errors, since offline validation is advisory only).
 
 ## The columns
 
-Ten columns are always present: **Slot**, **Frequency (MHz)**, **Mode**, **Clarifier (Hz)**, **Shift**, **CTCSS**, **Tone**, **Scan skip**, **Tag**, and **Tag display**. An empty slot's Frequency cell shows the word "empty" in place of a value.
+Nine columns are always present: **Slot**, **Frequency (MHz)**, **Mode**, **Clarifier (Hz)**, **Shift**, **CTCSS**, **Tone**, **Scan skip**, and **Tag display**. The tenth base column, **Tag**, is capability-dependent: it appears only for a radio with a channel-name command over CAT, and is left out entirely for a NoTag radio (see each radio's own page). An empty slot's Frequency cell shows the word "empty" in place of a value.
 
 Some radios' banks declare extra fields of their own (for example a tone mode, filter, or duplex-related field); where a bank's own field list names one, the grid adds that column too. Where it doesn't, the column simply doesn't appear — nothing is invented for a radio that hasn't declared the field.
 
@@ -51,7 +51,7 @@ Each row also carries ↑ and ↓ buttons (and the equivalent Alt+↑/Alt+↓ on
 
 ## Deleting a channel
 
-The per-row ✕ button, or Delete/Backspace on a focused row, asks for confirmation before clearing a channel: "Clear {slot} in this file?", with the body "The radio keeps the channel until you delete it from the front panel — sending marks it "erased (unsupported)"." The dialogue also shows the app's own front-panel note for the connected radio; for the FT-710 that reads: "The FT-710 has no CAT erase command. To delete a channel on the radio: press and hold [V/M] to open the memory channel list, select the channel, then touch [ERASE]."
+The per-row ✕ button, or Delete/Backspace on a focused row, asks for confirmation before clearing a channel: "Clear {slot} in this file?", with the body "The radio keeps the channel until you delete it from the front panel — sending marks it 'erased (unsupported)'." The dialogue also shows the app's own front-panel note for the connected radio; for the FT-710 that reads: "The FT-710 has no CAT erase command. To delete a channel on the radio: press and hold [V/M] to open the memory channel list, select the channel, then touch [ERASE]."
 
 ## The Tone and Scan skip legend
 

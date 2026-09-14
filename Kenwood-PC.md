@@ -3,9 +3,9 @@
 ## How this family talks to the programme
 
 Kenwood radios in this family are read and written using each radio's
-own PC Control Command reference. Neither Kenwood manual held here
-prints a factory serial rate, so the programme opens the TS-590S,
-TS-590SG, TS-890S and TS-990S at 9600; if your radio is set
+own PC Control Command reference. None of the manuals for the TS-590S,
+TS-590SG, TS-890S and TS-990S held here prints a factory serial rate,
+so the programme opens all four at 9600; if your radio is set
 differently, change it at the radio's own menu, because the programme
 has no speed setting and never probes for one. A wrong speed looks
 exactly like a dead port.
@@ -13,10 +13,14 @@ exactly like a dead port.
 ## What every radio in this family shares
 
 Nothing is deleted and no menu setting is changed (README). Where a
-model's own section below says "channels cannot be deleted," that
-radio prints a dedicated channel-deletion command in its own manual
-and the programme does not build it, so it cannot be sent by accident.
-Tone and scan skip ARE read and written on the radios below, unlike
+model's own section below says "channels cannot be deleted," the route
+that would clear one differs by radio: the TS-890S and TS-990S print a
+dedicated deletion command, `MA5`, that the programme declines to build
+and its outbound gate also refuses outright; the TS-590S and TS-590SG
+have no such command — only an inferred side effect of a shortened
+memory-write frame — that the programme likewise declines to send. See
+each model's own Erase procedure below for the detail. Tone and scan
+skip ARE read and written on the radios below, unlike
 every Yaesu model this programme also supports; each model's section
 states its own record shape and any exception.
 
@@ -177,14 +181,20 @@ outright.
 **A write may read back as the old value if the radio is displaying
 that channel.** Both manuals print it in the same words: "When setting
 the channel currently being accessed, the new settings are reflected
-the next time that channel is accessed."
+the next time that channel is accessed." This is about checking on the
+radio's own front panel: a verification read taken there can show the
+previous contents while that channel is still on screen, so move off it
+and read again to see the new value.
 
 Channels cannot be deleted. Both radios print a dedicated
 channel-deletion command and the programme does not build it.
 
 Guesses: its **speed** — the programme opens at 9600.
 
-**Auto Information is switched off on one connector only.**
+Auto Information's handling on these two radios is developer-facing
+detail; see
+[the TS-890S and TS-990S notes](https://github.com/gm5dna/open-rig-programmer/blob/main/docs/radio-notes.md#ts-890s-and-ts-990s-opt-in)
+if you need it.
 
 **One recorded observation is not visible in the programme at all.** The
 TS-890S's simulated radio models a blank channel that still carries a

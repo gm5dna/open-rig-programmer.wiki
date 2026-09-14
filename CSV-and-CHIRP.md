@@ -35,9 +35,9 @@ A loss entry is shown as one table row: the CSV **line**, the CHIRP **column** i
 - **approximated** — the value was kept but altered to fit (for example, a channel name truncated to fit the radio's tag length).
 - **unsupported** — the value couldn't be mapped at all.
 
-Some loss entries are **blocking** and some aren't. A non-blocking entry means the rest of the import went ahead with that one field adjusted or dropped. A blocking entry means the whole import is refused — nothing is merged — until you resolve it. If even one entry in the file is blocking, the app's import dialog says so plainly: "CHIRP import refused… nothing was merged," and every blocking row is picked out (labelled "(blocking)" and shown in red) among the rest.
+Some loss entries are **blocking** and some aren't. A non-blocking entry means the rest of the import went ahead with that one field adjusted or dropped. A blocking entry means the whole import is refused — nothing is merged — until you resolve it. If even one entry in the file is blocking, the app's import dialogue says so plainly: "CHIRP import refused… nothing was merged," and every blocking row is picked out (labelled "(blocking)" and shown in red) among the rest.
 
-There's no in-app fix-it tool — the dialog only offers **Dismiss**. To get past a blocking entry, edit the source CHIRP CSV (correct or remove the offending value) and re-import. A non-blocking loss report is shown the same way after a successful merge, so you can see exactly what got adjusted or dropped even though nothing stopped the import.
+There's no in-app fix-it tool — the dialogue only offers **Dismiss**. To get past a blocking entry, edit the source CHIRP CSV (correct or remove the offending value) and re-import. A non-blocking loss report is shown the same way after a successful merge, so you can see exactly what got adjusted or dropped even though nothing stopped the import.
 
 If the CHIRP file itself is malformed, or missing one of its required columns (`Location`, `Frequency`, `Mode`), that's a parse error rather than a loss report, and it also blocks the import outright.
 

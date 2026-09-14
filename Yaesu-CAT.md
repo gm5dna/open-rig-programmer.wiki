@@ -232,7 +232,10 @@ Read and write the memory and PMS channels, on the same 27-byte record
 shape as the FTdx5000. This radio has no tag/name command anywhere in its
 manual, so no Tag column is shown for it. The CTCSS tone is a live
 tone-table index on READ but is printed FIXED on the memory-write frame,
-so it is read-only over CAT: a read-modify-write silently loses it. AM-N
+so it is read-only over CAT: the programme grades writing it Unsupported
+outright, and
+a write naming a tone is refused before anything reaches the radio —
+nothing is silently lost. AM-N
 (the manual's own mode 'D') is ASSUMED excluded from the modes this
 programme will write — it is printed only on the live mode command, never
 on the memory-read or memory-write legend. No FTdx3000 has ever answered
@@ -279,21 +282,11 @@ gives them a channel number. Tags are front-panel-only (a 7-character
 name field with no CAT text route), so NoTag. Tone is a live CTCSS-tone
 index and is written, for the 500 regular channels only.
 
-**ASSUMED — the six bench probes this build's registration is waiting
-on:**
-
-1. `MC505;` then `IF;` — does it select a channel, and what does it read back?
-2. `MC510;` then `IF;` — same, at the far end of the hypothesised 505-510 span.
-3. `MW505...;` — a normal MW frame at channel 505: expect refusal if fixed.
-4. `MC501;MW501...;` — confirms whether a PMS pair is actually writable (positive control against probe 3).
-5. `MC511;` — one past the hypothesised span, expect refusal, to nail the upper bound.
-6. `MC000;IF;` vs `MC505;IF;` vs the Alaska channel via the front panel, then `IF;` — whether Alaska has its own MC slot distinct from the five US 60 m slots.
-
-Informed-by, NOT cited as evidence (neither ever sends a CAT frame to
-confirm this): Hamlib's `ft450.c` chan_list (1-500 regular, 501-504
-PMS/EDGE, silent on 505-510) and CHIRP's `ft450d.py` (`pms[4]` writable
-in its own clone protocol; `m60[5]` read-only; a 7-character tag exists
-in clone memory only, never exposed by CAT).
+The exact boundaries of the PMS bank and the 505-510 span are still
+being confirmed by hardware probes rather than read from the manual; see
+[the FT-450D notes](https://github.com/gm5dna/open-rig-programmer/blob/main/docs/radio-notes.md#ft-450d-opt-in--safe-shape-agreed-13092026)
+for what is being checked, and [Reporting a test](Reporting-a-Test) if
+you own this radio and can help settle it.
 
 Erase procedure (front panel): "This program sends no memory-clear
 frame for the FT-450D: no builder for one exists, and no FT-450D has

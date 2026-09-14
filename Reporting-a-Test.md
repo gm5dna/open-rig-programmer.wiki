@@ -28,8 +28,12 @@ Fields, in the order the template asks for them:
 5. **What you are willing to try** — checkboxes: read the memories and
    report whether the channels look right; switch on unverified writes
    and send one edited channel with the read-back result; or send the
-   output of `rigprog probe` and `rigprog read` for one occupied
-   channel (callsigns can be blanked).
+   output of `rigprog probe`, plus a redacted excerpt from a
+   `rigprog read`. `read` always saves every slot — there's no
+   single-channel option — so read privately, then copy out just one
+   occupied channel's line from the saved file and redact the callsign
+   to `MYCALL`, per
+   [docs/fixtures.md](https://github.com/gm5dna/open-rig-programmer/blob/main/docs/fixtures.md).
 6. **Anything else** — which serial port answered, how the radio is
    set up (CI-V address, baud rate, menu settings), and anything the
    programme said that surprised you.

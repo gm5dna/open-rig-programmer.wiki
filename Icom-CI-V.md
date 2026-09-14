@@ -16,10 +16,10 @@ is no option to change it.
   (IC-R8600).
 - A channel outside the shape the write gate expects is refused, never
   rewritten to fit.
-- The IC-705, IC-905 and IC-R8600 list only the memories their start-up
-  scan finds (a bounded walk of the memory space). A channel stored
-  outside that walk is simply not listed; its absence is not evidence
-  the channel is empty.
+- The IC-705, IC-9700, IC-905 and IC-R8600 list only the memories their
+  start-up scan finds (a bounded walk of the memory space). A channel
+  stored outside that walk is simply not listed; its absence is not
+  evidence the channel is empty.
 
 ## IC-7610, IC-7300, IC-7300MK2 (opt-in)
 
@@ -286,9 +286,10 @@ memory-channel clear procedure in the radio's own manual instead."
 
 ## IC-9100 (opt-in)
 
-Reads and writes the memory channels of ONE band (this build defers
-the optional 4th, 1200 MHz, band; its frequency-field encoding is
-unresolved from this document). Its own record additionally carries
+Reads and writes the memory channels of its three built-in bands (HF,
+144 MHz and 430 MHz), sharing one dense memory bank across all three.
+This build defers the optional 4th band, the 1200 MHz UX-9100 unit;
+its frequency-field encoding is unresolved from this document. Its own record additionally carries
 duplex, offset, DTCS code and DTCS polarity — richer than every other
 radio in this wave — but a CHIRP `DTCS`/`Cross` cell is still refused:
 the record names no DCS tone STATE, only the code and polarity bytes,
