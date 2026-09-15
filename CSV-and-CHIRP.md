@@ -55,4 +55,4 @@ rigprog import --chirp IN --into BASE --out FILE [--model NAME] [--force]
 
 See [Command-Line](Command-Line) for the full flag reference, and [Reading-and-Writing](Reading-and-Writing) for how a codeplug file is read from or sent to a radio in the first place.
 
-_As of v1.8.2 (commit e6301037)._
+_As of v1.9.0 (commit bec7df97)._

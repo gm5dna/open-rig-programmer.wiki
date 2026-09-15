@@ -56,4 +56,4 @@ Both the desktop app and the CLI record and check consent per model, not as one 
 - [The-Grid](The-Grid) — editing channels before you send them
 - [CSV-and-CHIRP](CSV-and-CHIRP) — importing and exporting codeplugs offline
 
-_As of v1.8.2 (commit e6301037)._
+_As of v1.9.0 (commit bec7df97)._

@@ -359,4 +359,4 @@ clearing procedure in the radio's own instruction manual."
 - [Unverified writes](Unverified-Writes)
 - [Reporting a test](Reporting-a-Test)
 
-_As of v1.8.2 (commit e6301037)._
+_As of v1.9.0 (commit bec7df97)._

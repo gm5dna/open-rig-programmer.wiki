@@ -82,4 +82,4 @@ The **Read settings from radio** button is the only way to populate these tables
 
 ![Settings view](https://raw.githubusercontent.com/gm5dna/open-rig-programmer/e6301037/app/build/flatpak/screenshots/02-settings-view.png)
 
-_As of v1.8.2 (commit e6301037)._
+_As of v1.9.0 (commit bec7df97)._

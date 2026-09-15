@@ -294,6 +294,66 @@ ever confirmed what a clear command does over its own interface.
 Follow the memory-channel clear procedure in the radio's own manual
 instead."
 
+## FT-890 and FT-900 (opt-in) — binary-CAT family
+
+The first two radios registered on this project's OTHER Yaesu
+protocol: a 5-byte binary-CAT opcode set (argument-then-opcode
+frames, no ASCII, no semicolon terminator), distinct from the
+NEWCAT/MR-MW protocol every other Yaesu row above uses. Neither radio
+carries a CAT-ID byte on the wire; two fixed probe frames prove
+identity instead of the usual ID query.
+
+Every write runs the family's full **VFO→M** choreography: select
+VFO-A, set frequency, mode, clarifier and shift (and tone), then
+Store — never a partial update of one field, because there is no
+per-channel "write record N" command, only "commit whatever VFO-A
+holds into channel N". The memory record's second half cannot be
+carried across a rewrite: Store overwrites the whole record from live
+VFO state, so this build has no way to read those bytes aside and
+write them back unchanged. NoTag: no channel-name opcode exists in
+either radio's command table. No FT-890 or FT-900 has ever answered a
+frame from this project, so every write stays behind the opt-in
+consent route.
+
+Erase procedure (front panel):
+- FT-890: "This program sends no memory-clear frame for the FT-890:
+  no builder for one exists, and no FT-890 has ever confirmed what a
+  clear command does over its own interface. Follow the
+  memory-channel clear procedure in the radio's own manual instead."
+- FT-900: "This program sends no memory-clear frame for the FT-900:
+  no builder for one exists, and no FT-900 has ever confirmed what a
+  clear command does over its own interface. Follow the
+  memory-channel clear procedure in the radio's own manual instead."
+
+## FT-1000MP and Mark-V FT-1000MP (opt-in)
+
+One registered row for both bodies, sharing the FT-890/FT-900's
+binary-CAT protocol and VFO→M write choreography, narrowed to its own
+16-byte record: there is no tone byte anywhere in it, so this build
+shows no Tone, Scan Skip or Tag column for this radio at all. The
+repeater-offset magnitude can be written but never read back.
+
+Store/Enter ships as Unverified and consent-gated: its own
+channel-argument byte position is an assumed reading (chosen among
+three equally plausible candidates in the opcode's own parameter
+table), and the channel-numbering base is assumed 1-based, since the
+manual's own coding examples disagree with themselves and with each
+other on this point. This build never hides or retries a read-back
+mismatch after a write — it is reported as a failed write outright.
+No FT-1000MP has ever answered a frame from this project, so every
+write stays behind the opt-in consent route.
+
+Erase procedure (front panel): "This program sends no memory-clear
+frame for the FT-1000MP or Mark-V: no builder for one exists, and no
+FT-1000MP has ever confirmed what a clear command does over its own
+interface. Follow the memory-channel clear procedure in the radio's
+own manual instead."
+
+The FT-920 — a related but different Yaesu radio from the same era —
+stays unregistered: its manual documents the Memory Store verb but
+not how the memory record encodes frequency, so no codec can be
+written from paper. Deferred to the roadmap.
+
 ## Evidence
 
 - [docs/radio-notes.md](https://github.com/gm5dna/open-rig-programmer/blob/main/docs/radio-notes.md)
@@ -301,4 +361,4 @@ instead."
 - [Unverified writes](Unverified-Writes)
 - [Reporting a test](Reporting-a-Test)
 
-_As of v1.8.2 (commit e6301037)._
+_As of v1.9.0 (commit bec7df97)._
