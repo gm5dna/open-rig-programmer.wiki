@@ -75,4 +75,4 @@ Appearance — System, Light or Dark — is set from a dropdown in Settings, not
 - [CSV-and-CHIRP](CSV-and-CHIRP) — importing and exporting channels outside the grid's own paste format.
 - [Unverified-Writes](Unverified-Writes) — the consent step for radios this project hasn't proven writes on.
 
-_As of v1.9.0 (commit bec7df97)._
+_As of v1.9.0 (commit 4514c8e3)._

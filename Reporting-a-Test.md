@@ -83,4 +83,4 @@ the issue templates ask.
 If you switch on writes for a radio that hasn't been verified yet, see
 [Unverified Writes](Unverified-Writes) first.
 
-_As of v1.9.0 (commit bec7df97)._
+_As of v1.9.0 (commit 4514c8e3)._
