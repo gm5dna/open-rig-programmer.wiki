@@ -416,4 +416,4 @@ memory-channel clear procedure in the radio's own manual instead."
 - [Unverified writes](Unverified-Writes)
 - [Reporting a test](Reporting-a-Test)
 
-_As of v1.9.0 (commit 4514c8e3)._
+_As of v1.10.0 (commit 9cb9668)._

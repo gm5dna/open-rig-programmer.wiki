@@ -171,4 +171,4 @@ toolchain and platform on the second, then exits 0. "rigprog -v" and
 
 Prints the top-level usage: every command listed above, one line each, plus a pointer to `rigprog <command> -h` for a command's own flags. Also shown for a bare `rigprog` invocation or an unrecognised subcommand.
 
-_As of v1.9.0 (commit 4514c8e3)._
+_As of v1.10.0 (commit 9cb9668)._
