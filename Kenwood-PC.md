@@ -252,6 +252,18 @@ over the wire; this programme tells them apart only by which one you chose
 when you connected. No radio of this family has ever answered a frame
 from this project, so every write stays behind the opt-in consent route.
 
+**Satellite Memory bank.** A separate, ten-channel bank alongside the
+family's ordinary memories. Each channel carries a name and three
+flags — the uplink/downlink band assignment and the two TRACE settings
+— but no frequency: the manual routes a satellite channel's frequency
+through the live FA (downlink) and FB (uplink) commands instead, so
+this bank stores and reads no frequency of its own. Reading is a named
+limitation, not a bug: the read command carries no per-channel
+address, so it always reports whichever channel is currently selected
+on the radio, and asking for any other channel is refused rather than
+guessed at. Like the family's ordinary memories, this bank is
+Unverified and stays behind the opt-in consent route.
+
 Erase procedure (front panel):
 - TS-2000: "This program sends no memory-clear frame for the
   TS-2000: no builder for one exists, and no TS-2000 has ever

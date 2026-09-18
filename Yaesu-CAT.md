@@ -354,6 +354,61 @@ stays unregistered: its manual documents the Memory Store verb but
 not how the memory record encodes frequency, so no codec can be
 written from paper. Deferred to the roadmap.
 
+## FTX-1 (unverified)
+
+No FTX-1 has ever answered a frame from this project. Everything below
+comes from the manual, not from a radio, and every write stays behind
+the opt-in consent route.
+
+Reads and writes the memory channels and the 50 PMS pairs on a widened
+form of the FT-710's own 27-byte record: the address field grows from
+three digits to five, giving 00001–00999 memory channels and a
+hyphenated, two-digit PMS token, `P-01L` to `P-50U` (not the family's
+usual single-digit form). A "5 MHz BAND" (`50001`–`50020`) and a named
+`EMGCH` channel are read-only: this radio's own write command cannot
+target either.
+
+This build cannot tell an FTX-1 "Field" body from an FTX-1 "Optima"
+body. Both answer the same CAT identity, `0840`, and nothing in the
+manual gives CAT a way to ask; the body is never guessed at.
+
+Tags are 12 characters and carry no display flag, so this build shows
+no Tag Display column for this radio. Tone widens to six states — off,
+CTCSS encode/decode, CTCSS encode, DCS, PR FREQ and REV TONE — and no
+tone-frequency chart exists anywhere in the manual, so the programme
+reads and writes the six-state selector only, never a tone frequency.
+
+EX (menu settings), GT and VM are not implemented for this radio. MC —
+which would otherwise select a channel directly — carries a leading
+per-port byte this project's CAT codec cannot build or parse, so reads
+go through MR and MT only; MC is not used.
+
+**Firmware floor**: the manual states plainly that CAT does not work
+below MAIN firmware V1.08. The programme does not check this — the
+wire carries no firmware-version byte to check — a pre-V1.08 radio
+simply never answers a CAT frame, which reads as no radio present.
+
+**ASSUMED**, pending an owner's probe (the full list is in
+[docs/radio-notes.md](https://github.com/gm5dna/open-rig-programmer/blob/main/docs/radio-notes.md#ftx-1-unverified)):
+
+- Which body you own, Field or Optima, since CAT cannot say.
+- The channel range past 99 for MC and MT: the manual's own legend
+  prints "099", read here as a misprint and shipped as 999.
+- Which of the manual's three printed 5 MHz ranges a real radio stores
+  and recalls: this build ships the majority reading,
+  `50001`–`50020`.
+- Whether a write to any bank needs one fixed value on the "kind"
+  byte, as the FT-710 does, or accepts the fuller set the manual
+  prints.
+- The tag's fill character on a blank name, assumed to be a space, as
+  on the FT-710.
+- The clarifier's step size, assumed to be 10 Hz, as on the FT-710.
+
+Erase procedure (front panel): "This program sends no memory-clear
+frame for the FTX-1: no builder for one exists, and no CAT erase
+command is documented anywhere in this radio's manual. Follow the
+memory-channel clear procedure in the radio's own manual instead."
+
 ## Evidence
 
 - [docs/radio-notes.md](https://github.com/gm5dna/open-rig-programmer/blob/main/docs/radio-notes.md)
