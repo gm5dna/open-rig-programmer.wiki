@@ -17,17 +17,33 @@ TX control and answers nothing to a CAT probe.
 ## What every radio in this family shares
 
 A channel cannot be deleted from the programme: "the Yaesu radios have
-no such command." Menu settings are never written
+no such command." Menu settings stay read-only on every radio except
+the FT-710, where a hardware-characterised address can be written
 (`docs/menu-write-decision.md`).
 
 ## FT-710 (verified)
 
 Reads and writes the 99 memories and the 9 PMS pairs, and reads every
-menu setting. Writes were proven on a real radio, including creating a
-channel in an empty slot and clearing a tag. Needs firmware V01-10 or
-later; the programme cannot ask the radio its version, but memory CAT
-arrived with that firmware, so a radio that answers the read has
-proved it. Nothing is typed in.
+menu setting; a hardware-characterised menu address can be written
+too, set and then read back byte-for-byte to confirm it landed.
+Writes were proven on a real radio, including creating a channel in
+an empty slot and clearing a tag. Needs firmware V01-10 or later; the
+programme cannot ask the radio its version, but memory CAT arrived
+with that firmware, so a radio that answers the read has proved it.
+Nothing is typed in.
+
+Menu settings: 58 addresses are permanently read-only by behaviour
+class — the CAT link settings, PTT and keying over RTS, DTR or DAKY
+(including PC KEYING), tuner and antenna routing, TX power and
+safety, MOD SOURCE, and the text fields — and 4 more are held
+read-only pending further investigation. Every other menu address
+becomes writable once its own hardware-characterisation session
+records a Set width for it. There is no consent step for menu
+writes: the manual's own settings chart has already been shown
+wrong, so only testing on hardware can be trusted. See
+[docs/menu-write-decision.md](https://github.com/gm5dna/open-rig-programmer/blob/main/docs/menu-write-decision.md)
+for the reasoning, and [Command Line](Command-Line) for `rigprog
+write --settings`.
 
 Refused: tone, scan-skip and clarifier cannot be set over CAT, so an
 edit to any of them is refused rather than silently dropped. The
