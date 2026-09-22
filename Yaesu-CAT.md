@@ -23,6 +23,10 @@ the FT-710, where a hardware-characterised address can be written
 
 ## FT-710 (verified)
 
+> **Coming in v1.11.0.** Writing FT-710 menu settings is not in a
+> release yet. v1.10.0 and earlier read menu settings but never write
+> them.
+
 Reads and writes the 99 memories and the 9 PMS pairs, and reads every
 menu setting; a hardware-characterised menu address can be written
 too, set and then read back byte-for-byte to confirm it landed.
