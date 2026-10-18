@@ -18,4 +18,4 @@ Before `rigprog` can open a real radio's serial port, your user must join the `d
 - [Reading and writing](Reading-and-Writing) — the read/write/verify flow
 - [Unverified writes](Unverified-Writes) — opt-in consent for radios that aren't hardware-verified
 
-_As of v1.10.0 (commit 9cb9668)._
+_As of v1.11.1 (commit ad2197d)._

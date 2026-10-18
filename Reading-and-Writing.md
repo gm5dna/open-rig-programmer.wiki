@@ -68,18 +68,48 @@ Once a transfer settles, the dialogue's result phase shows one of: **Send comple
 
 Whenever a result carries a report, a **Read radio now** button is offered, which closes the dialogue and re-reads the radio to refresh the baseline. For anything other than a clean success, **Prepare again** is offered too, to build a fresh plan from the current working copy.
 
-## Menu settings are read-only
+## Menu settings: read on every radio, write on the FT-710
 
-Open Rig Programmer reads the FT-710's menu (EX) settings but does not write them. [docs/menu-write-decision.md](https://github.com/gm5dna/open-rig-programmer/blob/main/docs/menu-write-decision.md#the-decision) records that decision, and states it plainly:
+Open Rig Programmer reads every radio's menu (EX) settings. Since
+v1.11.1 the FT-710 also writes a hardware-characterised subset: 238 of
+its 296 menu addresses, each set and read back on a real radio
+(Session W, 18/10/2026). The other 58 are permanently read-only by
+class: CAT link settings, PTT/keying routes, TX power and safety, MOD
+SOURCE and the text fields.
+[docs/menu-write-decision.md](https://github.com/gm5dna/open-rig-programmer/blob/main/docs/menu-write-decision.md)
+records the reasoning and the full list. There is no consent step for
+a menu write, unlike an opt-in radio's channel writes — the manual's
+own settings chart has already been shown wrong three times, so only
+testing on hardware is trusted here. Every radio other than the FT-710
+stays read-only for menu settings; see
+[Unverified writes](Unverified-Writes) for what "Unverified" means for
+the radios where *channel* writing is offered instead.
 
-> open-rig-programmer reads the FT-710's menu settings and will not write them.
+The settings view is a browser with editable cells rather than a
+plain read-only table: a writable address's value can be changed
+directly, and each change is sent and then read back to confirm it
+landed, the same write-then-verify approach as a channel write. Its
+tabs, one per menu, and every label, ID and grouping within them,
+come from the radio's own settings layout rather than being
+hardcoded. Each tab holds one or more groups, each shown as a table of
+display code, label, value and state. A state badge appears next to
+anything that isn't a known, successfully-read value — for example an
+item not yet read, one the radio rejected, or one carried forward from
+an older, incompatible snapshot. On the command line, `rigprog write
+--settings FILE` sends and verifies a whole settings snapshot's worth
+of changes at once; see [Command Line](Command-Line).
 
-That document also notes that menu writability "stays `Unverified` in the capability model" — see [Unverified writes](Unverified-Writes) for what that word means for the radios where writing *is* offered.
+The **Read settings from radio** button is the only way to populate
+these tables, and it doubles as the call to action in the empty
+states: before any codeplug is loaded, before any settings have been
+read for one, and (separately) a notice when a loaded file carries
+older preserved menu data that cannot be shown here at all.
 
-The settings view reflects this: it is a browser, not an editor. Its tabs, one per menu, and every label, ID and grouping within them, come from the radio's own settings layout rather than being hardcoded. Each tab holds one or more groups, each shown as a table of display code, label, value and state. A state badge appears next to anything that isn't a known, successfully-read value — for example an item not yet read, one the radio rejected, or one carried forward from an older, incompatible snapshot.
-
-The **Read settings from radio** button is the only way to populate these tables, and it doubles as the call to action in the empty states: before any codeplug is loaded, before any settings have been read for one, and (separately) a notice when a loaded file carries older preserved menu data that cannot be shown here at all.
+Session W (18/10/2026) confirmed all 238 writable addresses on a UK
+FT-710. Table 2 corrections: TONE FREQ (01-03-21) takes a three-digit
+Set; MARK FREQUENCY (01-05-15) codes are 0 and 1; SHIFT FREQUENCY
+(01-05-16) code 0 is 170 Hz.
 
 ![Settings view](https://raw.githubusercontent.com/gm5dna/open-rig-programmer/e6301037/app/build/flatpak/screenshots/02-settings-view.png)
 
-_As of v1.10.0 (commit 9cb9668)._
+_As of v1.11.1 (commit ad2197d)._

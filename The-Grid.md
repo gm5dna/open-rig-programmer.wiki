@@ -26,7 +26,7 @@ There are a few kinds of editor:
 
 - **Text fields** — Frequency and Tag are plain text inputs. Frequency parses whatever is typed as MHz and rejects anything it can't read (an alert names the reason); an empty Frequency edit or an unchanged Tag edit is a no-op. Tag shows a live byte counter (`n`/`max`) next to the input, since the tag length limit is a byte limit, not a character limit, and turns red once over.
 - **The clarifier editor** — a single composite: a numeric hertz input plus Rx and Tx checkboxes, committed together as one edit when focus leaves the whole group (not on each keystroke or checkbox individually). Its min/max/step come from the radio's own spec, so arrow-key stepping matches the radio's real increment.
-- **Dropdowns (select editors)** — Mode, Shift, CTCSS state and Tone each open a `<select>` populated from the radio's own vocabulary list (`Modes`, `ShiftOptions`, `CTCSSStateOptions`, `Tones`). An unanswered Tone cell shows a "— not set" placeholder entry so blurring away without choosing anything commits nothing.
+- **Dropdowns (select editors)** — Mode, Shift, CTCSS state and Tone, plus, where a radio's bank declares the field, Duplex, Tone mode, DTCS polarity, Filter, Tuning step, Preamp and Antenna, each open a `<select>` populated from the radio's own vocabulary list (`Modes`, `ShiftOptions`, `CTCSSStateOptions`, `Tones`, and the matching per-field list from `GetUISpec`). Tone mode serves a Yaesu radio from the CTCSS-state list and an Icom/Kenwood radio from its own list, since the two families express that field differently. An unanswered Tone cell shows a "— not set" placeholder entry so blurring away without choosing anything commits nothing; a radio that declares no vocabulary for one of the seven extra fields falls back to a plain text cell instead.
 - **Toggle columns** — Tag display and Scan skip flip with a single keystroke once a value is already known, rather than opening an editor. Scan skip only flips from a known value; Tag display's first press from "unknown" lands on Off and then flips normally from there.
 
 Cells the app can't currently answer for a given channel — because the field isn't settable over CAT for that radio, or the channel is unpopulated — aren't editable at all.
@@ -75,4 +75,4 @@ Appearance — System, Light or Dark — is set from a dropdown in Settings, not
 - [CSV-and-CHIRP](CSV-and-CHIRP) — importing and exporting channels outside the grid's own paste format.
 - [Unverified-Writes](Unverified-Writes) — the consent step for radios this project hasn't proven writes on.
 
-_As of v1.10.0 (commit 9cb9668)._
+_As of v1.11.1 (commit ad2197d)._

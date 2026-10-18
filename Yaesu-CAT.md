@@ -23,10 +23,6 @@ the FT-710, where a hardware-characterised address can be written
 
 ## FT-710 (verified)
 
-> **Coming in v1.11.0.** Writing FT-710 menu settings is not in a
-> release yet. v1.10.0 and earlier read menu settings but never write
-> them.
-
 Reads and writes the 99 memories and the 9 PMS pairs, and reads every
 menu setting; a hardware-characterised menu address can be written
 too, set and then read back byte-for-byte to confirm it landed.
@@ -39,10 +35,8 @@ Nothing is typed in.
 Menu settings: 58 addresses are permanently read-only by behaviour
 class — the CAT link settings, PTT and keying over RTS, DTR or DAKY
 (including PC KEYING), tuner and antenna routing, TX power and
-safety, MOD SOURCE, and the text fields — and 4 more are held
-read-only pending further investigation. Every other menu address
-becomes writable once its own hardware-characterisation session
-records a Set width for it. There is no consent step for menu
+safety, MOD SOURCE, and the text fields. The other 238 were each set,
+read back and restored on a real radio (Session W, 18/10/2026). There is no consent step for menu
 writes: the manual's own settings chart has already been shown
 wrong, so only testing on hardware can be trusted. See
 [docs/menu-write-decision.md](https://github.com/gm5dna/open-rig-programmer/blob/main/docs/menu-write-decision.md)
@@ -436,4 +430,4 @@ memory-channel clear procedure in the radio's own manual instead."
 - [Unverified writes](Unverified-Writes)
 - [Reporting a test](Reporting-a-Test)
 
-_As of v1.10.0 (commit 9cb9668)._
+_As of v1.11.1 (commit ad2197d)._

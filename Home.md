@@ -43,4 +43,4 @@ Full install and usage details are in the
 [README](https://github.com/gm5dna/open-rig-programmer/blob/main/README.md)
 and [CHANGELOG](https://github.com/gm5dna/open-rig-programmer/blob/main/CHANGELOG.md).
 
-_As of v1.10.0 (commit 9cb9668)._
+_As of v1.11.1 (commit ad2197d)._

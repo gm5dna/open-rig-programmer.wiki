@@ -59,15 +59,25 @@ Sends a codeplug file's changes to a radio, previewing and verifying every step.
 
 ```
 Usage:
-  rigprog write --port <path> [--model NAME] [--yes] [--snapshot-dir DIR] FILE
-  rigprog write --fake [--model NAME] [--yes] [--snapshot-dir DIR] FILE
+  rigprog write --port <path> [--settings] [--model NAME] [--yes] [--snapshot-dir DIR] FILE
+  rigprog write --fake [--settings] [--model NAME] [--yes] [--snapshot-dir DIR] FILE
 
 Flags:
   --port PATH           real serial port device path (e.g. /dev/cu.usbserial-XXXX)
   --fake                 use the in-process simulated radio instead of a real port
+  --settings             also diff and write FILE's settings snapshot (opt-in)
   --model NAME           radio model to target (default: FT-710)
   --yes                  skip the interactive confirmation prompt (required for non-interactive runs)
   --snapshot-dir DIR     snapshot/journal directory (default: <UserConfigDir>/rigprog/snapshots)
+
+Without --settings (the default), a settings snapshot carried in FILE is
+ignored: zero settings/EX wire traffic. With --settings, every
+hardware-characterised, admitted menu address is read fresh from the
+radio and diffed against FILE's own settings snapshot; any disagreeing
+address is shown before the channel diff, counts toward the
+confirmation prompt, and is written and verified individually once
+confirmed. Use "rigprog read --settings" to capture a settings snapshot
+first, and "rigprog settings" (offline) to inspect one beforehand.
 
 Exit codes: 0 success, including "nothing to send" when the working copy
 genuinely matches the radio; 2 usage (also: a non-interactive run without
@@ -171,4 +181,4 @@ toolchain and platform on the second, then exits 0. "rigprog -v" and
 
 Prints the top-level usage: every command listed above, one line each, plus a pointer to `rigprog <command> -h` for a command's own flags. Also shown for a bare `rigprog` invocation or an unrecognised subcommand.
 
-_As of v1.10.0 (commit 9cb9668)._
+_As of v1.11.1 (commit ad2197d)._
